@@ -1,35 +1,48 @@
+
 #STEP 1:Import libraries
+
 import pandas as pd
 import joblib
+
 from sklearn.datasets import load_breast_cancer
 from sklearn.model_selection import train_test_split,GridSearchCV
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
+
 from sklearn.linear_model import LogisticRegression
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
+
 from sklearn.metrics import(
-  f1_score,
-  accuracy_score,
-  classification_score,
-  confusion_report,
-  confusion_matrix
+    f1_score,
+    accuracy_score,
+    classification_report,
+    confusion_matrix
 )
-#STEP 2:Load dataset
-data=load_breast_cancer()
+
+# STEP 2: Load dataset
+
+data = load_breast_cancer()
+
 X=pd.DataFrame(
   data.data,
   columns=data.feature_names
-)
-Y=pd.Series(data.target,name="target")
-print("Dataset shape:",X.shape)
+)  
+
+Y = pd.Series(data.target, name="target")
+
+print("Dataset shape:", X.shape)
+
 print("\nFirst 5 rows:")
 print(X.head())
+
 print("\nTarget values:")
 print(Y.value_counts())
-#STEP 3:Split dataset
+
+# STEP 3: Split dataset
+
 X_train,X_test,Y_train,Y_test = train_test_split(
   X,
   Y,
@@ -37,88 +50,117 @@ X_train,X_test,Y_train,Y_test = train_test_split(
   random_state=42,
   stratify=Y
 )
-print("\nTraining samples:",X_train.shape[0])
-print("Testing samples:",X_test.shape[0])
-#STEP 4:Define classification algorithms
+
+print("\nTraining samples:", X_train.shape[0])
+print("Testing samples:", X_test.shape[0])
+
+# STEP 4: Define classification algorithms
+
 models = {
-  "Logistic Regression":LogisticRegression(
-    max_iter=5000
+    "Logistic Regression": LogisticRegression(
+        max_iter=5000
   ),
-  "KNN":KNeighborsClassifier(),
-  "Decision Tree":DecisionTreeClassifier(
-    random_state=42
+  
+  "KNN": KNeighborsClassifier(),
+
+  "Decision Tree": DecisionTreeClassifier(
+      random_state=42
   ),
-  "Random Forest":RandomForestClassifier(
-    random_state=42
+ 
+  "Random Forest": RandomForestClassifier(
+      random_state=42
   ),
-  "SVM":SVC()
+ 
+  "SVM": SVC()
 }
-#STEP 5:Define hyperparameter grids
+
+# STEP 5: Define hyperparameter grids
+
 param_grids = {
-  "Logistic Regression":{
-    "model_C":[0.1,1,10],
-    "model_solver":["liblinear"]
+    "Logistic Regression":{
+       "model_C":[0.1,1,10],
+       "model_solver":["liblinear"]
   },
+
   "KNN":{
-    "model_n_neighbors":[3,5,7,9],
-    "model_weights":["uniform",distance"]
+    "model_n_neighbors": [3,5,7,9],
+    "model_weights": ["uniform",distance"]
    },
+ 
   "Decision Tree":{
     "model_max_depth":[none,3,5,10],
     "model_min_samples_split":[2,5,10]
   },
+ 
   "Random Forest":{
-    "model_n_estimators":[100,200],
-    "model_max_depth":[None,5,10],
-    "model_min_samples_split":[2,5]
+       "model_n_estimators":[100,200],
+       "model_max_depth":[None,5,10],
+       "model_min_samples_split":[2,5]
   },
+
   "SVM":{
-    "model_C":[0.1,1,10],
-    "model_kernel":["linear","rbf"],
-    "model_gamma":["scale","auto"]
+      "model_C":[0.1,1,10],
+      "model_kernel":["linear","rbf"],
+      "model_gamma":["scale","auto"]
   }
 }
-#STEP 6:Run GridSearchCV for every algorithm
-results =[]
-best_models ={}
-for model_name,model in models.items():
-  print("\n"+"="*60)
-  print("Running:",model_name)
-  print("="*60)
-  pipeline = Pipeline([
-    ("scaler",StandardScaler()),
-    ("model",model)
+
+# STEP 6: Run GridSearchCV for every algorithm
+
+results = []
+best_models = {}
+
+for model_name, model in models.items():
+
+   print("\n"+"="*60)
+   print("Running:",model_name)
+   print("="*60)
+
+   pipeline = Pipeline([
+       ("scaler",StandardScaler()),
+       ("model",model)
   ])
-  grid_search = GridSearchCV(
-    estimator=pipeline,
-    param_grid=param_grids[model_name],
-    scoring="f1",
-    cv=5,
-    n_jobs=-1
+
+   grid_search = GridSearchCV(
+       estimator=pipeline,
+       param_grid=param_grids[model_name],
+       scoring="f1",
+       cv=5,
+       n_jobs=-1
   )
-  grid_search.fit(X_train,Y_train)
-  best_models[model_name] = grid_search.best_estimator_
-  results.append({
-    "Model":model_name,
-    "Best F1 Score":grid_search.best_score_,
-    "Best Parameters":grid_search.best_params_
+
+   grid_search.fit(X_train,Y_train)
+   
+   best_models[model_name] = grid_search.best_estimator_
+   
+   results.append({
+        "Model":model_name,
+        "Best F1 Score":grid_search.best_score_,
+        "Best Parameters":grid_search.best_params_
   })
+ 
   print("Best F1 Score:",
         round(grid_search.best_score_,4))
+ 
   print("Best Parameters:",
         grid_search.best_params_)
-  #STEP 7:Compare all models
+ 
+# STEP 7: Compare all models
+
 results_df = pd.DataFrame(results)
+
 results_df = results_df.sort_values(
-  by="Best F1 Score",
-  ascending=False
+    by="Best F1 Score",
+    ascending=False
 )
+
 print("\n"+"="*60)
 print("MODEL COMPARISION")
 print("="*60)
+
 print(
-  results_df[
-  ['Model","Best F1 Score"]
+   results_df[
+      ['Model","Best F1 Score"]
   ].to_string(index=False)
 )
 #STEP 8:Selectthe best model
