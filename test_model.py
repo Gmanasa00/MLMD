@@ -33,8 +33,8 @@ def sample_data():
     assert len(predictions) == len(sample_data)
   # TEST 4: Check valid prediction labels
   def test_prediction_values(model,sample_data):
-    predictions = model.predict(sample_data)
-    assert set(predictions).issubset({0,1})
+   predictions = model.predict(sample_data)
+   assert set(predictions).issubset({0,1})
 # TEST 5: Check prediction probabilities
 def test_prediction_probabilities(model,sample_data):
   probabilities = model.predict_proba(sample_data)
