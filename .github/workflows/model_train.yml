@@ -43,8 +43,8 @@ jobs:
     - name: Execute Model Training 
       run: python train.py
    
-     -name: Execute Model Tests
-     run: pytest -v test_model.py
+    - name: Execute Model Tests
+      run: pytest -v test_model.py
     
     - name: Execute Model Inference
       run: python predict.py
