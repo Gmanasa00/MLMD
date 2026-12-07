@@ -15,7 +15,7 @@ def load_model(model_path="best_model.joblib"):
 
 # STEP 2: Create a reusable prediction function
 
-def make_prediction(model,input_data):
+def make_prediction(model, input_data):
 
   prediction = model.predict(input_data)
   
@@ -24,10 +24,10 @@ def make_prediction(model,input_data):
   result = "Malignant" if prediction[0] == 0 else "Benign"
   
   return {
-      "prediction":result,
+      "prediction": result,
       "probabilities": {
-          "malignant":probabilities[0][0],
-          "benign":probabilities[0][1]
+          "malignant": probabilities[0][0],
+          "benign": probabilities[0][1]
        }
    }
   
@@ -36,9 +36,9 @@ def make_prediction(model,input_data):
   
    if __name__ == "__main__":
    
-     model=load_model()
+     model = load_model()
     
-     data=load_breast_cancer()
+     data = load_breast_cancer()
     
      feature_names = data.feature_names
   
@@ -55,12 +55,12 @@ def make_prediction(model,input_data):
          columns=feature_names
      )
 
-      output = make_prediction(model,input_df)
+      output = make_prediction(model, input_df)
  
       print("Model loaded successfully!")
 
-      print("\nPrediction:",output["prediction"])
+      print("\nPrediction:", output["prediction"])
 
       print("\nPrediction Probabilities:")
-      print("Malignant:",output["probabilities"]["malignant"])
-      print("Benign:",output["probabilities"]["benign"])
+      print("Malignant:", output["probabilities"]["malignant"])
+      print("Benign:", output["probabilities"]["benign"])
