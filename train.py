@@ -2,11 +2,11 @@
 import pandas as pd
 import joblib
 from sklearn.datasets import load_breast_cancer
-from sklearn.model_selection train_test_split,GridSearchCV
+from sklearn.model_selection import train_test_split,GridSearchCV
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
-from sklearn.neighbours import KNeighboursClassifier
+from sklearn.neighbors import KNeighboursClassifier
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
@@ -18,7 +18,7 @@ from sklearn.metrics import(
   confusion_matrix
 )
 #STEP 2:Load dataset
-data=load_breast_cancer()
+data = load_breast_cancer()
 X=pd.DataFrame(
   data.data,
   columns=data.feature_names
