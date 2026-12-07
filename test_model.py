@@ -28,13 +28,13 @@ def sample_data():
     predictions = model.predict(sample_data)
     assert predictions is not None
   # TEST 3: Check prediction dimensions
-def test_prediction_shape(model,sample_data):
-  predictions = model.predict(sample_data)
-  assert len(predictions) == len(sample_data)
-# TEST 4: Check valid prediction labels
-def test_prediction_values(model,sample_data):
-  predictions = model.predict(sample_data)
-  assert set(predictions).issubset({0,1})
+  def test_prediction_shape(model,sample_data):
+    predictions = model.predict(sample_data)
+    assert len(predictions) == len(sample_data)
+  # TEST 4: Check valid prediction labels
+ def test_prediction_values(model,sample_data):
+   predictions = model.predict(sample_data)
+   assert set(predictions).issubset({0,1})
 # TEST 5: Check prediction probabilities
 def test_prediction_probabilities(model,sample_data):
   probabilities = model.predict_proba(sample_data)
@@ -49,7 +49,7 @@ def test_model_pipeline(model):
   assert "model" in model.named_steps
 # TEST 7: Check reusable prediction function
 def test_make_prediction(model,sample_data):
- output = make_prediction(model,sample_data)
+  output = make_prediction(model,sample_data)
   assert "prediction" in output
   assert output["prediction"] in {"Malignant","Benign"}
 # TEST 8: Check probabilities returned by prediction function
