@@ -10,12 +10,12 @@ def load_model(model_path="best_model.joblib"):
 def make_prediction(model,input_data):
   prediction = model.predict(input_data)
   probabilities = model.predict_proba(input_data)
-  result = "Malignant" if prediction[0] == 0 else "Bengin"
+  result = "Malignant" if prediction[0] == 0 else "Benign"
   return {
    "prediction":result,
    "probabilities": {
       "malignant":probabilities[0][0],
-      "bengin":probabilities[0][1]
+      "benign":probabilities[0][1]
    }
   }
   #Step 3:Run a sample prediction when executed directly
@@ -27,7 +27,7 @@ def make_prediction(model,input_data):
   # Modify a few values for demonstration
   sample_input["mean radius"] = 15.0
   sample_input["mean texture"] = 18.0
-  sample_input['mean perimeter"] = 100.0
+  sample_input["mean perimeter"] = 100.0
   input_df = pd.DataFrame(
    [sample_input],
    columns=feature_names
